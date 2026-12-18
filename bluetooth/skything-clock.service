@@ -1,0 +1,15 @@
+[Unit]
+Description=Set the clock from a paired phone
+Wants=bluetooth.service skything-bt.service
+After=dbus.service bluetooth.service
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/skything/phone-clock.py
+RuntimeDirectory=skything
+RuntimeDirectoryPreserve=yes
+StateDirectory=skything
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

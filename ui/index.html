@@ -285,6 +285,7 @@ function tick() {
     const t = now + preview;
     text('main', hm(t));
     text('sub', now < Date.UTC(2026, 11, 1) ? 'Clock not set'
+      : synced === false && !preview ? 'Waiting for your phone'
       : mode === 'running' && !preview ? F_DATE.format(t) + ' · ' + remaining(ms) : F_DATE.format(t));
     const key = 'sky' + Math.floor(t / 30000);
     if (key !== lastKey) { lastKey = key; drawSky(t); }
@@ -303,6 +304,17 @@ function tick() {
 }
 const remaining = ms => ms >= 60000 ? Math.ceil(ms / 60000) + ' min left' : 'under a minute left';
 
+// With the optional Bluetooth add-on, a small file says whether the phone has set the clock since
+// power-on. Without the add-on the file doesn't exist and nothing changes.
+let synced = null;
+function clockSynced(ok) { if (ok !== synced) { synced = ok; redraw(); } }
+function checkClock() {
+  const s = document.createElement('script');
+  s.src = 'file:///run/skything/clock.js?' + performance.now();
+  s.onload = s.onerror = () => { s.remove(); if (synced !== true) setTimeout(checkClock, 10000); };
+  document.head.append(s);
+}
+
 // ---------- Controls ----------
 addEventListener('keydown', e => {
   e.preventDefault();
@@ -320,6 +332,7 @@ addEventListener('click', press);
 
 tick();
 setInterval(tick, 250);
+if (location.protocol === 'file:') checkClock();
 </script>
 </body>
 </html>

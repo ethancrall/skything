@@ -54,6 +54,18 @@ The script copies `ui/` to the device, sets its clock, points the kiosk browser 
 
 If the time is wrong after a power loss, run `bash deploy.sh clock`.
 
+## Optional: set the clock from an iPhone
+
+The Car Thing may lose the time when it is unplugged. This add-on reads the time from a paired iPhone over Bluetooth, so the display can run from any USB charger. It only reads the time.
+
+```bash
+bash bluetooth.sh
+```
+
+The script installs BlueZ on the device, downloading it through your computer's internet connection. It then waits for you to pair the phone. Some iOS versions don't list this kind of device in Settings, so use the free nRF Connect app to connect to "Car Thing" and accept the pairing request. You can delete the app afterwards. The chip's firmware is copied from the Car Thing's stock partition and isn't included here.
+
+Pairing is only accepted for 3 minutes after running `bash bluetooth.sh` or `bash bluetooth.sh pair`. Until the phone connects after a restart, the sky screen says "Waiting for your phone". After each restart, the Car Thing looks for the paired phone and connects by itself. Use `bash bluetooth.sh status` to troubleshoot and `bash bluetooth.sh remove` to turn it off.
+
 ## Customize
 
 The settings are at the top of the script in [`ui/index.html`](ui/index.html):

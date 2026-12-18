@@ -1,0 +1,11 @@
+[Unit]
+Description=Car Thing Bluetooth chip
+Before=bluetooth.service
+
+[Service]
+ExecStart=/opt/skything/bt-start.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

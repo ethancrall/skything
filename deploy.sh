@@ -9,7 +9,7 @@ PAGE="file:///home/superbird/ui/index.html"
 
 # Share one connection so you type the password at most once.
 SOCK="$(mktemp -u /tmp/carthing-XXXXXX)"
-run() { ssh -o ControlMaster=auto -o ControlPath="$SOCK" -o ControlPersist=20 "$HOST" "$@"; }
+run() { ssh -o ConnectTimeout=5 -o ControlMaster=auto -o ControlPath="$SOCK" -o ControlPersist=20 "$HOST" "$@"; }
 trap 'ssh -o ControlPath="$SOCK" -O exit "$HOST" 2>/dev/null || true' EXIT
 
 run true

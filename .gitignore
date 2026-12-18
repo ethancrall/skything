@@ -3,3 +3,5 @@
 .vscode/
 .idea/
 *.zip
+__pycache__/
+pairing-trace.txt
